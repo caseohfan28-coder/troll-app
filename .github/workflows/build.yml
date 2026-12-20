@@ -6,10 +6,21 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5  # <--- Updated to v5
+        uses: actions/checkout@v5
       
+      - name: Select Xcode Version
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app # Or whatever version is available
+
+      - name: Build App
+        run: |
+          # Navigate to your project directory
+          cd TrollApp.xcodeproj
+          # Build the IPA
+          xcodebuild -project TrollApp.xcodeproj -scheme TrollApp -configuration Release archive -archivePath build/TrollApp.xcarchive
+          xcodebuild -archivePath build/TrollApp.xcarchive -configuration Release -exportArchive -exportOptionsPlist ExportOptions.plist -exportPath build/ipa
+
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4  # <--- Updated to v4
+        uses: actions/upload-artifact@v4
         with:
           name: troll-ipa
-          path: .
+          path: build/ipa/*.ipa
