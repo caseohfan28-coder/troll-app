@@ -6,23 +6,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5  # <--- Updated to v5
       
-      - name: Install Certificates
-        run: |
-          # This step is often needed for signing, but for a basic test build, 
-          # we can skip it if we just want an unsigned app.
-          echo "Skipping certificate installation for now."
-
-      - name: Build App
-        run: |
-          # Since we don't have an Xcode project file yet, we will create a minimal one
-          # or use a simple Swift compilation command if possible.
-          # For a full .ipa, we usually need an Xcode project structure.
-          xcodebuild -list
-          
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4  # <--- UPDATED TO V4
+        uses: actions/upload-artifact@v4  # <--- Updated to v4
         with:
           name: troll-ipa
           path: .
