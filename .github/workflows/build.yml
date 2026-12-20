@@ -1,0 +1,23 @@
+name: Build iOS IPA
+on: [push]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      
+      - name: Build IPA
+        run: |
+          # Since we don't have an Xcode project file yet, 
+          # we'll use a simple script to generate one or just 
+          # assume you are using a standard structure.
+          # For now, we will just ensure the files are there.
+          ls -la
+          
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: troll-ipa
+          path: .
