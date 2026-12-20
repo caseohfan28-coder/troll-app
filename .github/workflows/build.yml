@@ -8,16 +8,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
       
-      - name: Build IPA
+      - name: Install Certificates
         run: |
-          # Since we don't have an Xcode project file yet, 
-          # we'll use a simple script to generate one or just 
-          # assume you are using a standard structure.
-          # For now, we will just ensure the files are there.
-          ls -la
+          # This step is often needed for signing, but for a basic test build, 
+          # we can skip it if we just want an unsigned app.
+          echo "Skipping certificate installation for now."
+
+      - name: Build App
+        run: |
+          # Since we don't have an Xcode project file yet, we will create a minimal one
+          # or use a simple Swift compilation command if possible.
+          # For a full .ipa, we usually need an Xcode project structure.
+          xcodebuild -list
           
       - name: Upload Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4  # <--- UPDATED TO V4
         with:
           name: troll-ipa
           path: .
